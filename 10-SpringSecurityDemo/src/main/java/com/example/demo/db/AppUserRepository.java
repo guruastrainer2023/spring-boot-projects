@@ -7,5 +7,6 @@ import com.example.demo.model.AppUser;
 
 @Repository
 public interface AppUserRepository extends JpaRepository<AppUser, Integer>{
-	AppUser findUserByUserName(String userName);
+
+	public AppUser findByUsername(String username);
 }

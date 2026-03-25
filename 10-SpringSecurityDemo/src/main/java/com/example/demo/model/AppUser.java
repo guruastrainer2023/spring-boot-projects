@@ -1,8 +1,8 @@
 package com.example.demo.model;
 
 import java.util.List;
-import java.util.Set;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -11,31 +11,27 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name="App_users")
+@Table(name="appusers")
 public class AppUser {
-
+	
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private int id;
-	private String userName;
+	
+	@Column
+	private String username;
+	
+	@Column
 	private String password;
 	
 	@ElementCollection
 	private List<String> roles;
 	
-	
-	
-	public int getId() {
-		return id;
+	public String getUsername() {
+		return username;
 	}
-	public void setId(int id) {
-		this.id = id;
-	}
-	public String getUserName() {
-		return userName;
-	}
-	public void setUserName(String userName) {
-		this.userName = userName;
+	public void setUsername(String username) {
+		this.username = username;
 	}
 	public String getPassword() {
 		return password;
@@ -48,10 +44,6 @@ public class AppUser {
 	}
 	public void setRoles(List<String> roles) {
 		this.roles = roles;
-	}
-	@Override
-	public String toString() {
-		return "User [id=" + id + ", userName=" + userName + ", password=" + password + ", roles=" + roles + "]";
 	}
 	
 	

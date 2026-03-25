@@ -1,8 +1,6 @@
 package com.example.demo.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -16,18 +14,11 @@ import com.example.demo.service.AppUserService;
 public class AppUserController {
 	
 	@Autowired
-	AppUserService userService;
-
-	@PostMapping("/addUser")
-	public AppUser f1(@RequestBody   AppUser user) {
-		System.out.println("f1 in appuser controller");
-		AppUser user1=this.userService.addUser(user);
-		return user1;
-	}
+	AppUserService service;
 	
-	@GetMapping("/findUser/{username}")
-	public AppUser f2(@PathVariable String username) {
-		return this.userService.findUser(username);
-		
+	@PostMapping("/addUser")
+	public AppUser f1(@RequestBody  AppUser appuser) {
+		return this.service.addUser(appuser);
 	}
+
 }
